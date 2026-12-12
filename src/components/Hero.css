@@ -1,0 +1,152 @@
+.hero {
+    height: 100vh;
+    background-image: url('/images/will1.webp');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    touch-action: none;
+  }
+  
+  .fire-reveal {
+    background-position: 40% 7% !important;
+    position: absolute;
+    inset: 0;
+    background-image: url('/images/v1.png');
+    background-size: cover;
+    background-position: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.55s ease;
+    --tx: calc(var(--x) - 24px);
+  --ty: calc(var(--y) - 18px);
+ 
+    mask-image:
+    radial-gradient(circle 400px at var(--x) var(--y),
+      rgba(255,255,255,1) 0%,
+      rgba(255,255,255,0.6) 40%,
+      transparent 70%),
+    radial-gradient(circle 450px at calc(var(--x) + 50px) calc(var(--y) - 40px),
+      rgba(255,255,255,0.8) 0%,
+      rgba(255,255,255,0.4) 40%,
+      transparent 70%),
+    radial-gradient(circle 200px at calc(var(--x) - 50px) calc(var(--y) + 30px),
+      rgba(255,255,255,0.6) 0%,
+      rgba(255,255,255,0.3) 40%,
+      transparent 70%);
+  -webkit-mask-image:
+    radial-gradient(circle 400px at var(--x) var(--y),
+      rgba(255,255,255,1) 0%,
+      rgba(255,255,255,0.6) 40%,
+      transparent 70%),
+    radial-gradient(circle 450px at calc(var(--x) + 50px) calc(var(--y) - 40px),
+      rgba(255,255,255,0.8) 0%,
+      rgba(255,255,255,0.4) 40%,
+      transparent 70%),
+    radial-gradient(circle 400px at calc(var(--x) - 50px) calc(var(--y) + 30px),
+      rgba(255,255,255,0.6) 0%,
+      rgba(255,255,255,0.3) 40%,
+      transparent 70%);
+
+  animation: pulseBlob 3s ease-in-out infinite;
+}
+
+.fire-reveal.active {
+  opacity: 1;
+}
+
+@keyframes pulseBlob {
+  0%, 100% {
+    filter: blur(0px);
+  }
+  50% {
+    filter: blur(0px);
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+.left {
+  position: absolute;
+  bottom: 60px;
+  left: 5%;
+  width: 38%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.left h1 {
+  font-size: clamp(40px, 5vw, 70px);
+  color: #ff2020;
+  text-shadow: 0 0 8px rgba(179, 0, 0, 0.6),
+               0 0 18px rgba(179, 0, 0, 0.4);
+}
+
+.left p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #ffffff;
+  text-shadow: 2px 2px 5px #000;
+}
+
+.left button {
+  width: fit-content;
+  font-size: 17px;
+  padding: 14px 22px;
+  border: 1px solid #b30000;
+  border-radius: 8px;
+  background: #111;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.left button:hover {
+  background: #b30000;
+}
+
+.right {
+  position: absolute;
+  bottom: 80px;
+  right: 5%;
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  color: white;
+}
+
+.right h1 {
+  font-size: clamp(30px, 4vw, 55px);
+  text-shadow: 0 0 8px rgba(179, 0, 0, 0.6),
+               0 0 18px rgba(179, 0, 0, 0.4);
+}
+
+.right p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #ffffff;
+  text-shadow: 2px 2px 5px #000;
+}
+
+@media (max-width: 768px) {
+  .left {
+    left: 5%;
+    bottom: 35px;
+    width: 90%;
+  }
+
+  .left p {
+    font-size: 15px;
+  }
+
+  .right {
+    display: none;
+  }
+}
